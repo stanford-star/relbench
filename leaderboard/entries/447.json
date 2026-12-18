@@ -1,0 +1,43 @@
+{
+ "name": "tabSutra-50M-rel-v1.0",
+ "in_context": true,
+ "url": "https://huggingface.co/tabsutra/tabSutra-50M-rel-v1.0",
+ "repro_link": null,
+ "note": "An in-context foundation model, pretrained on synthetic data only. It is not trained on any real dataset or on any RelBench dataset. Every prediction uses only rows dated strictly before its seed time. Train and validation rows are used as context for the test rows.",
+ "date": "2026-12-08T03:53:16Z",
+ "author": "chdine2026",
+ "issue": 447,
+ "boards": {
+  "regression": {
+   "results": {
+    "rel-amazon/user-ltv": 0.24743854409898797,
+    "rel-amazon/item-ltv": 0.0734544328265043,
+    "rel-avito/ad-ctr": 0.3505242561501491,
+    "rel-event/user-attendance": 0.31354857505765926,
+    "rel-f1/driver-position": 0.5047059722208865,
+    "rel-hm/item-sales": 0.0805914505285163,
+    "rel-stack/post-votes": 0.12506280421728458,
+    "rel-trial/study-adverse": 0.10066108052692839,
+    "rel-trial/site-success": 0.8971959037172016
+   },
+   "mean": 0.299242557704902,
+   "cov": 1.0
+  },
+  "recommendation": {
+   "results": {
+    "rel-amazon/user-item-purchase": 0.014780602489355449,
+    "rel-amazon/user-item-rate": 0.0193250835410615,
+    "rel-amazon/user-item-review": 0.01040758692348479,
+    "rel-avito/user-ad-visit": 0.02978956794048869,
+    "rel-f1/driver-circuit-compete": 0.7578974552784077,
+    "rel-hm/user-item-purchase": 0.030210115961481314,
+    "rel-stack/user-post-comment": 0.11048958856608324,
+    "rel-stack/post-post-related": 0.12438838464259112,
+    "rel-trial/condition-sponsor-run": 0.10617466201356576,
+    "rel-trial/site-sponsor-run": 0.24608213582344987
+   },
+   "mean": 0.14495451831799694,
+   "cov": 1.0
+  }
+ }
+}
