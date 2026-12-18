@@ -1,0 +1,45 @@
+{
+ "name": "Kronecker-2B (OuterProduct)",
+ "in_context": false,
+ "url": "https://www.outerproduct.com/blog/tabular-classification-with-language-models",
+ "repro_link": "https://github.com/OuterProduct-ai/relbench",
+ "note": "Qwen3.5-2B LoRA. Classification uses logit ensembles (models at huggingface.co/outerproduct/relbench). Regression uses a cumulative ordinal head. For F1, we predict the residual over recent driver and constructor results. See regression/ in the repository.",
+ "date": "2026-12-06T18:45:43Z",
+ "author": "dmbeaglehole",
+ "issue": 446,
+ "boards": {
+  "binary_classification": {
+   "results": {
+    "rel-amazon/user-churn": 0.7135121219385072,
+    "rel-amazon/item-churn": 0.8293886607173389,
+    "rel-avito/user-visits": 0.6794468919963548,
+    "rel-avito/user-clicks": 0.6775419337570175,
+    "rel-event/user-repeat": 0.7985294117647059,
+    "rel-event/user-ignore": 0.8909191392352596,
+    "rel-f1/driver-dnf": 0.8464012101693261,
+    "rel-f1/driver-top3": 0.9307783758361204,
+    "rel-hm/user-churn": 0.7152923006678128,
+    "rel-stack/user-engagement": 0.9102867776050698,
+    "rel-stack/user-badge": 0.8947326097545407,
+    "rel-trial/study-outcome": 0.7824845931253254
+   },
+   "mean": 0.805776168880615,
+   "cov": 1.0
+  },
+  "regression": {
+   "results": {
+    "rel-amazon/user-ltv": 0.23737327168332717,
+    "rel-amazon/item-ltv": 0.06844241278238733,
+    "rel-avito/ad-ctr": 0.33068765061303224,
+    "rel-event/user-attendance": 0.30770866642447975,
+    "rel-f1/driver-position": 0.35724738428467434,
+    "rel-hm/item-sales": 0.07409868895537702,
+    "rel-stack/post-votes": 0.12188004218907666,
+    "rel-trial/study-adverse": 0.0781416564659177,
+    "rel-trial/site-success": 0.73196003009759
+   },
+   "mean": 0.25639331149954026,
+   "cov": 1.0
+  }
+ }
+}
