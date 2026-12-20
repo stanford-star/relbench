@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from relbench.base import TaskType
+from relbench.base import Table, TaskType
 from relbench.load import build_task
 
 
@@ -79,6 +79,31 @@ def test_evaluate_recommendation(purchase_task):
     assert purchase_task.evaluate(np.full((len(val), k), -1), val)["map"] == 0.0
     with pytest.raises(ValueError, match="shape"):
         purchase_task.evaluate(perfect[:, :-1], val)
+
+
+@pytest.mark.parametrize("masked", [False, True])
+@pytest.mark.parametrize("k", [10, 65])
+@pytest.mark.parametrize("size", [4, 33])
+def test_recommendation_membership_matches_numpy(purchase_task, k, size, masked):
+    # Include empty, duplicate and nonmatching destinations and a non-contiguous
+    # prediction view. The custom metric sees the same hits as the default MAP.
+    purchase_task.eval_k = k
+    targets = [np.arange(size), np.array([], dtype=int), np.array([1, 1, 3])]
+    table = Table(pd.DataFrame({purchase_task.dst_entity_col: targets}), {})
+    pred = np.tile(np.arange(k), (len(targets), 1))[:, ::-1]
+
+    if masked:
+        pred = np.ma.array(pred, mask=pred == 1)
+
+    def check_hits(hits, counts):
+        expected = [np.isin(np.asarray(p), t) for p, t in zip(pred, targets)]
+        np.testing.assert_array_equal(hits, expected)
+        np.testing.assert_array_equal(counts, [len(t) for t in targets])
+        return 1.0
+
+    assert purchase_task.evaluate(pred, table, metrics=[check_hits]) == {
+        "check_hits": 1.0
+    }
 
 
 def test_timedelta_larger_than_split_gap_raises(dataset, churn_manifest):
