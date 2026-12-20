@@ -105,9 +105,21 @@ class RecommendationTask(BaseTask):
             target_table.df[self.dst_entity_col],
             pred,
         ):
-            pred_isin_list.append(
-                np.isin(np.array(pred_dst_nodes), np.array(true_dst_nodes))
-            )
+            # For a small integer row, a bounded pairwise comparison avoids
+            # the per-call setup in np.isin (at most 64 * 32 booleans).
+            prediction = np.asarray(pred_dst_nodes)
+            truth = np.asarray(true_dst_nodes)
+            if (
+                prediction.ndim == truth.ndim == 1
+                and truth.size <= 32
+                and prediction.size <= 64
+                and truth.dtype == prediction.dtype
+                and truth.dtype.kind in "iu"
+            ):
+                hits = (prediction[:, None] == truth).any(axis=1)
+            else:
+                hits = np.isin(prediction, truth)
+            pred_isin_list.append(hits)
             dst_count_list.append(len(true_dst_nodes))
         pred_isin = np.stack(pred_isin_list)
         dst_count = np.array(dst_count_list)
