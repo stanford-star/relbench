@@ -81,6 +81,30 @@ def test_evaluate_recommendation(purchase_task):
         purchase_task.evaluate(perfect[:, :-1], val)
 
 
+def test_evaluate_recommendation_duplicate_destinations(purchase_task):
+    val = purchase_task.get_table("val")
+    k = purchase_task.eval_k
+    pred = np.full((len(val), k), -1)
+    relevant_id = val.df[purchase_task.dst_entity_col].iloc[0][0]
+    pred[0, :2] = relevant_id
+    with pytest.raises(ValueError, match="duplicate destination"):
+        purchase_task.evaluate(pred, val)
+
+    # A repeated non-relevant ID is invalid as well.
+    irrelevant_id = next(
+        i for i in range(purchase_task.dataset.num_products)
+        if i not in val.df[purchase_task.dst_entity_col].iloc[0]
+    )
+    pred[0, :2] = irrelevant_id
+    with pytest.raises(ValueError, match="duplicate destination"):
+        purchase_task.evaluate(pred, val)
+
+    # Reusing an ID in different rows, and repeated -1 padding, remain valid.
+    pred[:, 1:] = -1
+    pred[:, 0] = relevant_id
+    assert 0 <= purchase_task.evaluate(pred, val)["map"] <= 1
+
+
 def test_timedelta_larger_than_split_gap_raises(dataset, churn_manifest):
     with pytest.raises(ValueError, match="timedelta"):
         build_task(dataset, dataclasses.replace(churn_manifest, timedelta="1000 days"))
