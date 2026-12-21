@@ -105,6 +105,10 @@ class RecommendationTask(BaseTask):
             target_table.df[self.dst_entity_col],
             pred,
         ):
+            # -1 is the padding sentinel for shorter recommendation lists.
+            pred_ids = pred_dst_nodes[pred_dst_nodes != -1]
+            if len(set(pred_ids)) != len(pred_ids):
+                raise ValueError("recommendation row contains duplicate destination IDs")
             pred_isin_list.append(
                 np.isin(np.array(pred_dst_nodes), np.array(true_dst_nodes))
             )

@@ -117,6 +117,26 @@ def test_validation_link_list_too_long(dataset_dir, tasks, tmp_path):
         evaluate_task("fakeds/user-item-purchase", csv, dataset=str(dataset_dir))
 
 
+def test_validation_duplicate_destinations(dataset_dir, tasks, tmp_path):
+    task = tasks["user-item-purchase"]
+    csv = tmp_path / "purchase.csv"
+    rows = [[] for _ in range(len(task.get_table("test")))]
+    rows[0] = [0, 1, 0]
+    write_prediction_table(task, rows, csv)
+    with pytest.raises(ValueError, match="duplicate destination"):
+        evaluate_task("fakeds/user-item-purchase", csv, dataset=str(dataset_dir))
+
+
+def test_validation_short_recommendations(dataset_dir, tasks, tmp_path):
+    task = tasks["user-item-purchase"]
+    csv = tmp_path / "purchase.csv"
+    rows = [[] for _ in range(len(task.get_table("test")))]
+    rows[0] = rows[1] = [0]
+    write_prediction_table(task, rows, csv)
+    result = evaluate_task("fakeds/user-item-purchase", csv, dataset=str(dataset_dir))
+    assert 0 <= result["map"] <= 1
+
+
 @pytest.fixture
 def submission(dataset_dir, tasks, tmp_path, monkeypatch):
     monkeypatch.setattr("relbench.submit._prefetch_hf_data", lambda *a, **k: None)

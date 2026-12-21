@@ -355,6 +355,8 @@ def _build_pred_array(
                 raise ValueError(
                     f"recommendation row has {len(ids)} ids, exceeding eval_k={eval_k}"
                 )
+            if len(set(ids)) != len(ids):
+                raise ValueError("recommendation row contains duplicate destination IDs")
             decoded.append(ids)
         pred_df = pred_df.assign(**{pred_col: decoded})
         ordered = _aligned_to_gt(pred_df, gt_df, key_cols, pred_col).tolist()

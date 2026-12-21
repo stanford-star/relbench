@@ -61,6 +61,8 @@ of the task, e.g. `task.entity_col`.
 | recommendation | `src_entity_col`, `time_col` | `dst_entity_col`: JSON list of the top-`eval_k` destination ids |
 
 There must be exactly one row per test row: no missing rows, no extras, no duplicate keys.
+For recommendation tasks, each destination id may appear at most once per row.
+Shorter lists, including empty lists, are allowed.
 
 ## 2. Validate and package
 
