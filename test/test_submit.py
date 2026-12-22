@@ -127,6 +127,19 @@ def test_validation_duplicate_destinations(dataset_dir, tasks, tmp_path):
         evaluate_task("fakeds/user-item-purchase", csv, dataset=str(dataset_dir))
 
 
+def test_roundtrip_padded_recommendations(dataset_dir, tasks, tmp_path):
+    task = tasks["user-item-purchase"]
+    gt = task.get_table("test", mask_input_cols=False)
+    pred = np.full((len(gt), task.eval_k), -1)
+    pred[0, 0] = gt.df[task.dst_entity_col].iloc[0][0]
+    csv = write_prediction_table(task, pred, tmp_path / "purchase.csv")
+
+    direct = task.evaluate(pred, target_table=gt)
+    assert direct["map"] > 0
+    got = evaluate_task("fakeds/user-item-purchase", csv, dataset=str(dataset_dir))
+    assert got["map"] == pytest.approx(direct["map"])
+
+
 def test_validation_short_recommendations(dataset_dir, tasks, tmp_path):
     task = tasks["user-item-purchase"]
     csv = tmp_path / "purchase.csv"
