@@ -1,0 +1,45 @@
+{
+ "name": "KurveRSC",
+ "in_context": false,
+ "url": "https://github.com/kurveai/kurversc",
+ "repro_link": "https://huggingface.co/datasets/kurveai/relbench-submissions/blob/0443782b48f124c183907597f19bc242ceaa9167/20261223T141737Z/cutoff-audit.md",
+ "note": "These files replace the October predictions. The earlier code allowed rows exactly at the cutoff. KurveRSC now excludes dated source rows at or after each prediction time. For requests after the training cutoff, only the source history advances. Training and validation labels stay frozen. KurveRSC trains CatBoost on the target database.",
+ "date": "2026-10-27T22:08:19Z",
+ "author": "wesmadrigal",
+ "issue": 433,
+ "boards": {
+  "binary_classification": {
+   "results": {
+    "rel-amazon/user-churn": 0.7118008498310087,
+    "rel-amazon/item-churn": 0.8291133938605428,
+    "rel-avito/user-visits": 0.6734553081889316,
+    "rel-avito/user-clicks": 0.6616867470568588,
+    "rel-event/user-repeat": 0.7858957219251337,
+    "rel-event/user-ignore": 0.8573912242524725,
+    "rel-f1/driver-dnf": 0.8065290587029718,
+    "rel-f1/driver-top3": 0.8890311454849499,
+    "rel-hm/user-churn": 0.7120622274470472,
+    "rel-stack/user-engagement": 0.9073199398819615,
+    "rel-stack/user-badge": 0.8897606782366118,
+    "rel-trial/study-outcome": 0.7573765331202402
+   },
+   "mean": 0.790118568999061,
+   "cov": 1.0
+  },
+  "regression": {
+   "results": {
+    "rel-amazon/user-ltv": 0.23933117107483107,
+    "rel-amazon/item-ltv": 0.06966746717356344,
+    "rel-avito/ad-ctr": 0.3356212848809887,
+    "rel-event/user-attendance": 0.3157184364832515,
+    "rel-f1/driver-position": 0.413281715205943,
+    "rel-hm/item-sales": 0.0669030569684582,
+    "rel-stack/post-votes": 0.12237734341126837,
+    "rel-trial/study-adverse": 0.0991579902287162,
+    "rel-trial/site-success": 0.7295373421108315
+   },
+   "mean": 0.2657328675042058,
+   "cov": 1.0
+  }
+ }
+}
