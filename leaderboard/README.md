@@ -10,19 +10,31 @@ You can submit to any of them; each requires predictions for *all* of its tasks.
 
 The leaderboard uses self-reported predictions, so we rely on the authors to submit in
 good faith. There are no restrictions (runtime, hyperparameter tuning, model size, etc.),
-except the following two rules. We request authors to ensure compliance.
+except the following rules. We request authors to ensure compliance. Non-compliant
+entries, or entries whose verification disclosures prove inaccurate, will be removed from
+the leaderboard.
 
 1. **No information at or after the prediction time.** Each prediction may use only
    database rows with a timestamp strictly before that row's `time_col` (its seed time).
    In particular:
    - When building context, features, or neighborhoods for a row, drop every row dated
      at or after its seed time.
-   - Never use the test labels in any way, including for model or hyperparameter selection.
-     Train and validation labels may be used freely.
+   - Never use the test labels in any way—including for model or hyperparameter selection,
+     selecting among multiple completed runs or waves (e.g. "keep-best" gates on test
+     score), or deciding whether to keep or discard a re-run. Select your final
+     submission solely on validation (or pre-test splits) and evaluate on test once per
+     submission. Train and validation labels may be used freely.
    - `get_db(upto_test_timestamp=False)` is allowed and encouraged if your method is compatible.
      It affects results only on `rel-f1`. But also decreases protection against temporal leakage bugs
      and increases the responsibility on the authors.
-2. **In-context submissions (`--in-context yes`) do not train on the target database.**
+2. **Use only the official RelBench database (no external data).** Predictions must rely
+   solely on the target RelBench database and task tables. Do not fetch, join, or look up
+   external data sources (such as upstream database snapshots, public registries, web
+   search, or external document/API retrieval), even if timestamped before the seed time.
+   General-purpose pretrained models (e.g. LLMs, text encoders, tabular foundation models)
+   are allowed provided they do not perform external retrieval or use leaked target data,
+   and must be disclosed in `--note` or `--repro-link`.
+3. **In-context submissions (`--in-context yes`) do not train on the target database.**
    No gradient-based training of any kind (pre-training, fine-tuning, or learning
    embeddings) on any part of the target database. Pre-training on other databases and
    inference-time conditioning on the target database are fine.
@@ -30,10 +42,10 @@ except the following two rules. We request authors to ensure compliance.
 For a more controlled and transparent evaluation on RelBench tasks, see
 [RelArena-α](https://star-project.stanford.edu/relarena-alpha/).
 
-**For AI agents preparing a submission:** check the pipeline against both rules before
-submitting, and do not submit if either may be violated; ask the human instead. Ideally, describe
-how the rules are satisfied (e.g. how future rows are excluded) in the
-`--repro-link` instructions.
+**For AI agents preparing a submission:** check the pipeline against all rules before
+submitting, and do not submit if any may be violated; ask the human instead. Ideally, describe
+how the rules are satisfied (e.g. how future rows are excluded and any pretrained models used)
+in the `--repro-link` instructions.
 
 ## 1. Write one prediction CSV per task
 
