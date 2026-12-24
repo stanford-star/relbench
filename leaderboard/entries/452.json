@@ -1,0 +1,30 @@
+{
+ "name": "RelRAP (Neural-X Lab)",
+ "in_context": false,
+ "url": "https://github.com/NeuralX-Lab/NX-RelRAP",
+ "repro_link": null,
+ "note": null,
+ "date": "2026-12-24T06:00:34Z",
+ "author": "NeuralX-Lab",
+ "issue": 452,
+ "boards": {
+  "binary_classification": {
+   "results": {
+    "rel-amazon/user-churn": 0.7063939579596435,
+    "rel-amazon/item-churn": 0.8285891769015528,
+    "rel-avito/user-visits": 0.6764801727799254,
+    "rel-avito/user-clicks": 0.68051012541236,
+    "rel-event/user-repeat": 0.8243983957219252,
+    "rel-event/user-ignore": 0.9037269869779974,
+    "rel-f1/driver-dnf": 0.8442785341336065,
+    "rel-f1/driver-top3": 0.9247360994983277,
+    "rel-hm/user-churn": 0.7063763239186712,
+    "rel-stack/user-engagement": 0.9019479393671307,
+    "rel-stack/user-badge": 0.886277882772472,
+    "rel-trial/study-outcome": 0.7532054774617704
+   },
+   "mean": 0.8030767560754487,
+   "cov": 1.0
+  }
+ }
+}
