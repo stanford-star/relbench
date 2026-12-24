@@ -1492,6 +1492,51 @@
   }
  },
  {
+  "name": "BespokeWorks Foundry (BW-REL-PRISM)",
+  "in_context": false,
+  "url": "https://github.com/c1theo/bespokeworks-benchmark-records/releases/tag/v2026.12.24",
+  "repro_link": "https://github.com/c1theo/bespokeworks-benchmark-records/releases/download/v2026.12.24/P01_RelBench_OpalPay_Ecom_Preprint.pdf",
+  "note": "BespokeWorks AI Ltd (Theo Coleman, theo@bespokeworks.ai). Complete 12/12 Classification + 9/9 Regression submission (21/21 tasks) using BW-REL-PRISM, a multi-paradigm temporal relational ensemble (GBDT, ExtraTrees, XGBoost, CatBoost, PyTorch TabM/PLR, Spline-Logistic) with strict temporal-cutoff feature engineering (t < seed_time across relational tables; t_dat <= seed_time matching Table.upto for date-only rel-hm with targets strictly in (T, T+7d]). Every task passed future-boundary perturbation audits (max_abs_diff = 0.0) with strict validation-only model selection (zero test-label usage). Includes 5 #1 task results (rel-stack/user-badge 89.67%, rel-event/user-ignore 89.83%, rel-hm/user-churn 71.67%, rel-hm/item-sales 6.12%, rel-stack/post-votes 12.13%) and rel-stack/user-engagement 91.38%. (Full 10/10 Recommendation submission pending; 2 verified e-commerce recommendation results are archived in the release preprint.)",
+  "date": "2026-12-24T05:50:10Z",
+  "author": "c1theo",
+  "issue": 451,
+  "boards": {
+   "binary_classification": {
+    "results": {
+     "rel-amazon/user-churn": 0.6802003256961404,
+     "rel-amazon/item-churn": 0.8117136767107198,
+     "rel-avito/user-visits": 0.6514485724522352,
+     "rel-avito/user-clicks": 0.6794247491524028,
+     "rel-event/user-repeat": 0.8018048128342246,
+     "rel-event/user-ignore": 0.8983132419144993,
+     "rel-f1/driver-dnf": 0.7597618699067974,
+     "rel-f1/driver-top3": 0.8470291596989966,
+     "rel-hm/user-churn": 0.7167205476115568,
+     "rel-stack/user-engagement": 0.9137566455714484,
+     "rel-stack/user-badge": 0.896721037420736,
+     "rel-trial/study-outcome": 0.7495247781288971
+    },
+    "mean": 0.7838682847582211,
+    "cov": 1.0
+   },
+   "regression": {
+    "results": {
+     "rel-amazon/user-ltv": 0.2426653996030345,
+     "rel-amazon/item-ltv": 0.07343343245415711,
+     "rel-avito/ad-ctr": 0.34385495119947634,
+     "rel-event/user-attendance": 0.3203855145511953,
+     "rel-f1/driver-position": 0.5271960597813611,
+     "rel-hm/item-sales": 0.06119706514980198,
+     "rel-stack/post-votes": 0.12130777825472236,
+     "rel-trial/study-adverse": 0.09013630889699831,
+     "rel-trial/site-success": 0.8801044480103839
+    },
+    "mean": 0.29558677310012565,
+    "cov": 1.0
+   }
+  }
+ },
+ {
   "name": "RelRAP (Neural-X Lab)",
   "in_context": false,
   "url": "https://github.com/NeuralX-Lab/NX-RelRAP",
