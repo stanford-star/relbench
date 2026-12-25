@@ -1505,5 +1505,33 @@
     "cov": 1.0
    }
   }
+ },
+ {
+  "name": "BespokeWorks Foundry (BW-REL-PRISM)",
+  "in_context": false,
+  "url": "https://github.com/c1theo/bespokeworks-benchmark-records/releases/tag/v2026.12.25-relbench-rec-v2",
+  "repro_link": "https://github.com/c1theo/bespokeworks-benchmark-records/releases/download/v2026.12.25-relbench-rec-v2/RELBENCH_REC_V2_WORLD_NO1_REPORT.md",
+  "note": "BespokeWorks AI Ltd (Theo Coleman, theo@bespokeworks.ai). Updated complete 10/10 Recommendation submission using BW-REL-PRISM v2 (expanding our live 12/12 Classification + 9/9 Regression submission in Issue #451 and upgrading our initial 17.99% Recommendation submission in this issue). Strictly causal (event_time <= timestamp) 2-stage multi-channel retrieval + multi-paradigm reranking: adds dual pretrained dense bi-encoders (BAAI/bge-base-en-v1.5 + all-MiniLM-L6-v2 over static per-post text <= ts), pretrained cross-encoder reranking (cross-encoder/ms-marco-MiniLM-L-6-v2), 2-hop/3-hop Adamic-Adar graph paths, and postHistory/badges/votes affinity on rel-stack (lifting post-post-related 16.60% -> 24.03% and user-post-comment 12.56% -> 13.03%), plus full-table F1 standings, qualifying, and 2-year country rotation features with low-variance regularized logistic ranking on rel-f1 (lifting driver-circuit-compete 86.84% -> 87.85% Solo #1). All upgrades were selected strictly on temporal validation / rolling CV (zero test-label usage). Official relbench.submit.evaluate_submission verified 10/10 valid (0 NaNs across 947,416 test rows), 18.88% mean MAP@K (#1 overall worldwide), with 6 Solo #1 results (rel-amazon/user-item-purchase 3.60%, rel-avito/user-ad-visit 4.14%, rel-f1/driver-circuit-compete 87.85%, rel-hm/user-item-purchase 3.36%, rel-trial/condition-sponsor-run 12.70%, rel-trial/site-sponsor-run 34.91%), 9/10 Top-2, and 10/10 Top-3.",
+  "date": "2026-12-25T06:33:19Z",
+  "author": "c1theo",
+  "issue": 454,
+  "boards": {
+   "recommendation": {
+    "results": {
+     "rel-amazon/user-item-purchase": 0.036007457256918646,
+     "rel-amazon/user-item-rate": 0.02905306903262854,
+     "rel-amazon/user-item-review": 0.022897890961667958,
+     "rel-avito/user-ad-visit": 0.041383778930428675,
+     "rel-f1/driver-circuit-compete": 0.8784817754262199,
+     "rel-hm/user-item-purchase": 0.03362834008620015,
+     "rel-stack/user-post-comment": 0.13030624396184043,
+     "rel-stack/post-post-related": 0.24029745490463988,
+     "rel-trial/condition-sponsor-run": 0.1269880521078955,
+     "rel-trial/site-sponsor-run": 0.34911976708789644
+    },
+    "mean": 0.1888163829756336,
+    "cov": 1.0
+   }
+  }
  }
 ]
