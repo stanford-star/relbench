@@ -1,9 +1,27 @@
 import numpy as np
 import pandas as pd
+import pytest
 
 import relbench.modeling.utils as modeling_utils
 from relbench.base import Database, Table
-from relbench.modeling.utils import get_stype_proposal
+from relbench.modeling.utils import get_stype_proposal, to_unix_time
+
+
+@pytest.mark.parametrize("unit", ["s", "ms", "us", "ns"])
+def test_to_unix_time_resolution(unit):
+    times = pd.Series(
+        ["1969-12-31 23:59:59", "2024-01-02", pd.NaT], dtype=f"datetime64[{unit}]"
+    )
+    seconds = to_unix_time(times)
+    assert seconds.dtype == np.int64
+    assert seconds.tolist() == [-1, 1704153600, pd.NaT.value // 1_000_000_000]
+
+
+def test_to_unix_time_offset_and_fraction():
+    times = pd.Series(
+        ["1970-01-01T00:59:59.750+01:00", "1970-01-01T01:00:01.125+01:00"]
+    )
+    assert to_unix_time(times).tolist() == [-1, 1]
 
 
 def _large_db(num_rows=5_000):

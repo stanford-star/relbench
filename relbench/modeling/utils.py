@@ -10,19 +10,18 @@ from relbench.base import Database, Table
 
 def to_unix_time(ser: pd.Series) -> np.ndarray:
     r"""Convert a timestamp-like series to UNIX seconds."""
-    if pd.api.types.is_datetime64_any_dtype(ser.dtype):
-        ts = pd.to_datetime(ser, utc=True)
-        unix_ns = ts.astype("int64").to_numpy(copy=False)
-        return (unix_ns // 1_000_000_000).astype(np.int64, copy=False)
-
-    if pd.api.types.is_integer_dtype(ser.dtype):
-        return ser.astype("int64").to_numpy(copy=False)
-    if pd.api.types.is_float_dtype(ser.dtype):
+    if pd.api.types.is_integer_dtype(ser.dtype) or pd.api.types.is_float_dtype(
+        ser.dtype
+    ):
         return ser.astype("int64").to_numpy(copy=False)
 
-    ts = pd.to_datetime(ser, utc=True)
-    unix_ns = ts.astype("int64").to_numpy(copy=False)
-    return (unix_ns // 1_000_000_000).astype(np.int64, copy=False)
+    # Pandas can store datetimes in seconds, milliseconds, microseconds or
+    # nanoseconds. Convert to seconds before reading the integer representation.
+    ts = pd.to_datetime(ser, utc=True).to_numpy(dtype="datetime64[s]")
+    seconds = ts.astype(np.int64)
+    # Preserve the previous result for missing timestamps.
+    seconds[np.isnat(ts)] = pd.NaT.value // 1_000_000_000
+    return seconds
 
 
 def remove_pkey_fkey(col_to_stype: Dict[str, Any], table: Table) -> dict:
