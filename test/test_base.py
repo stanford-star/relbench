@@ -33,6 +33,15 @@ def test_table_upto_and_bounds():
         timeless.min_timestamp
 
 
+@pytest.mark.parametrize("time_col", ["event time", "created-at", "class"])
+def test_table_upto_uses_literal_column_name(time_col):
+    times = pd.to_datetime(["2020-01-01", "2020-01-02", "2020-01-03", None], utc=True)
+    df = pd.DataFrame({time_col: times})
+    table = Table(df=df, fkey_col_to_pkey_table={}, time_col=time_col)
+
+    pd.testing.assert_frame_equal(table.upto(times[1]).df, df.iloc[:2])
+
+
 def test_get_db_is_pure_and_hides_rows_after_test_timestamp(dataset):
     db = dataset.get_db()
     full = dataset.get_db(upto_test_timestamp=False)
