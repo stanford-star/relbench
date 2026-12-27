@@ -110,6 +110,7 @@ _FAMILY_METRIC: Dict[str, str] = {
 # Padding id for recommendation rows shorter than eval_k. Destination ids are
 # non-negative reindexed integers, so -1 can never match a ground-truth id.
 _LINK_PAD = -1
+_ID_RANGE = np.iinfo(np.int64)
 
 
 # --------------------------------------------------------------------------- #
@@ -213,7 +214,9 @@ def write_prediction_table(
             raise ValueError(
                 f"pred has {len(rows)} rows but the masked '{split}' table has {n}"
             )
-        out[pred_col] = [json.dumps([int(x) for x in row]) for row in rows]
+        out[pred_col] = [
+            json.dumps([_recommendation_id(x) for x in row]) for row in rows
+        ]
     else:
         arr = np.asarray(pred).reshape(-1)
         if arr.shape[0] != n:
@@ -260,6 +263,21 @@ def _key_set(df: pd.DataFrame, key_cols: Sequence[str]) -> set:
     return set(zip(*cols)) if cols else set()
 
 
+def _recommendation_id(value: Any) -> int:
+    r"""Convert a destination id to int64 without truncation."""
+    try:
+        dest = int(value)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(f"recommendation id {value!r} is not an integer") from exc
+    if isinstance(value, (bool, np.bool_)) or (
+        not isinstance(value, str) and value != dest
+    ):
+        raise ValueError(f"recommendation id {value!r} is not an integer")
+    if not _ID_RANGE.min <= dest <= _ID_RANGE.max:
+        raise ValueError(f"recommendation id {value!r} is outside the int64 range")
+    return dest
+
+
 def _decode_id_list(raw: Any) -> List[int]:
     r"""Decode one recommendation cell into a list of integer destination ids."""
     if isinstance(raw, (list, tuple, np.ndarray)):
@@ -276,13 +294,7 @@ def _decode_id_list(raw: Any) -> List[int]:
             f"recommendation cell must decode to a JSON list, got "
             f"{type(seq).__name__}: {raw!r}"
         )
-    out: List[int] = []
-    for x in seq:
-        try:
-            out.append(int(x))
-        except (TypeError, ValueError):
-            raise ValueError(f"recommendation id {x!r} is not an integer")
-    return out
+    return [_recommendation_id(x) for x in seq]
 
 
 def _validate_keys(

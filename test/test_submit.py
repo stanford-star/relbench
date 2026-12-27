@@ -127,6 +127,31 @@ def test_validation_duplicate_destinations(dataset_dir, tasks, tmp_path):
         evaluate_task("fakeds/user-item-purchase", csv, dataset=str(dataset_dir))
 
 
+@pytest.mark.parametrize("bad_id", [1.5, -1.5, True, float("inf"), 2**63])
+def test_invalid_recommendation_ids(dataset_dir, tasks, tmp_path, bad_id):
+    task = tasks["user-item-purchase"]
+    csv = tmp_path / "purchase.csv"
+    rows = [[] for _ in range(len(task.get_table("test")))]
+    write_prediction_table(task, rows, csv)
+    df = pd.read_csv(csv)
+    df.loc[0, task.dst_entity_col] = json.dumps([bad_id])
+    df.to_csv(csv, index=False)
+    with pytest.raises(ValueError, match="recommendation id"):
+        evaluate_task("fakeds/user-item-purchase", csv, dataset=str(dataset_dir))
+
+    rows[0] = [bad_id]
+    with pytest.raises(ValueError, match="recommendation id"):
+        write_prediction_table(task, rows, csv)
+
+
+def test_integral_recommendation_ids(tasks, tmp_path):
+    task = tasks["user-item-purchase"]
+    rows = [[] for _ in range(len(task.get_table("test")))]
+    rows[0] = [np.int64(1), "2", 3.0, -1]
+    csv = write_prediction_table(task, rows, tmp_path / "purchase.csv")
+    assert json.loads(pd.read_csv(csv).loc[0, task.dst_entity_col]) == [1, 2, 3, -1]
+
+
 def test_roundtrip_padded_recommendations(dataset_dir, tasks, tmp_path):
     task = tasks["user-item-purchase"]
     gt = task.get_table("test", mask_input_cols=False)
