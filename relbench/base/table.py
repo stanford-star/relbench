@@ -64,7 +64,7 @@ class Table:
             return self
 
         return Table(
-            df=self.df.query(f"{self.time_col} <= @timestamp"),
+            df=self.df.loc[self.df[self.time_col] <= timestamp],
             fkey_col_to_pkey_table=self.fkey_col_to_pkey_table,
             pkey_col=self.pkey_col,
             time_col=self.time_col,
