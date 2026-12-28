@@ -31,6 +31,7 @@ import json
 import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 
@@ -266,8 +267,9 @@ def _key_set(df: pd.DataFrame, key_cols: Sequence[str]) -> set:
 def _recommendation_id(value: Any) -> int:
     r"""Convert a destination id to int64 without truncation."""
     try:
-        dest = int(value)
-    except (TypeError, ValueError, OverflowError) as exc:
+        # Check the range before expanding a decimal exponent into a Python int.
+        dest = value.to_integral_value() if isinstance(value, Decimal) else int(value)
+    except (TypeError, ValueError, OverflowError, InvalidOperation) as exc:
         raise ValueError(f"recommendation id {value!r} is not an integer") from exc
     if isinstance(value, (bool, np.bool_)) or (
         not isinstance(value, str) and value != dest
@@ -275,7 +277,7 @@ def _recommendation_id(value: Any) -> int:
         raise ValueError(f"recommendation id {value!r} is not an integer")
     if not _ID_RANGE.min <= dest <= _ID_RANGE.max:
         raise ValueError(f"recommendation id {value!r} is outside the int64 range")
-    return dest
+    return int(dest)
 
 
 def _decode_id_list(raw: Any) -> List[int]:
@@ -284,8 +286,9 @@ def _decode_id_list(raw: Any) -> List[int]:
         seq = list(raw)
     else:
         try:
-            seq = json.loads(raw)
-        except (TypeError, ValueError) as exc:
+            # A binary float can round a fractional token to a valid destination.
+            seq = json.loads(raw, parse_float=Decimal)
+        except (TypeError, ValueError, InvalidOperation) as exc:
             raise ValueError(
                 f"could not decode recommendation cell as a JSON list: {raw!r} ({exc})"
             )

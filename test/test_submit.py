@@ -7,6 +7,7 @@ import pytest
 from relbench.load import load_dataset
 from relbench.submit import (
     LEADERBOARD_TASKS,
+    _decode_id_list,
     evaluate_submission,
     evaluate_task,
     write_prediction_table,
@@ -142,6 +143,23 @@ def test_invalid_recommendation_ids(dataset_dir, tasks, tmp_path, bad_id):
     rows[0] = [bad_id]
     with pytest.raises(ValueError, match="recommendation id"):
         write_prediction_table(task, rows, csv)
+
+
+@pytest.mark.parametrize(
+    "cell",
+    ["[0.99999999999999999]", "[-1e-400]", "[-9223372036854775809.0]", "[1e10000]"],
+)
+def test_invalid_json_recommendation_ids(cell):
+    with pytest.raises(ValueError, match="recommendation id"):
+        _decode_id_list(cell)
+
+
+def test_exact_json_recommendation_ids():
+    assert _decode_id_list("[1e2, 9007199254740993.0, 9223372036854775807.0]") == [
+        100,
+        2**53 + 1,
+        2**63 - 1,
+    ]
 
 
 def test_integral_recommendation_ids(tasks, tmp_path):
