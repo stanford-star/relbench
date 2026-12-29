@@ -1,0 +1,45 @@
+{
+ "name": "BespokeWorks Foundry (BW-REL-PRISM v4-clean)",
+ "in_context": false,
+ "url": "https://github.com/c1theo/bespokeworks-benchmark-records/tree/main/relbench-issue456-clean",
+ "repro_link": "https://github.com/c1theo/bespokeworks-benchmark-records/blob/main/relbench-issue456-clean/RELBENCH_ISSUE456_METHOD_AND_AUDIT_REPORT.md",
+ "note": "BespokeWorks AI Ltd (Theo Coleman, https://bespokeworks.ai). Clean audited rebuild of BW-REL-PRISM across ALL 12/12 Classification and 9/9 Regression tasks (joining live accepted Recommendation #1/10 Issue #454). Following maintainer feedback on rel-trial/site-success, our forensic audit caught an unintentional partial-cache leak in our earlier site-success prototype (trial_studies_bge_fp16.npz covered 50,056 study-outcome/study-adverse studies, leaking 2021 completion membership). We rebuilt all three rel-trial tasks (site-success, study-outcome, study-adverse) from scratch with: (1) ZERO partial cache and ZERO cross-task load_task calls on site-success (100%-coverage TF-IDF SVD-24 fit strictly < val_ts + DB-native primary outcomes); (2) strict < ts temporal filtering across all 11 timestamped rel-trial tables; (3) strictly causal pre-validation SVD/encoder fitting (< val_ts) on study-outcome and study-adverse (open-weights MIT BAAI/bge-base-en-v1.5 disclosed per Rule 2, 100% row coverage); (4) dropped studies.enrollment_type across all three rel-trial tasks; and (5) automated pytest verification proving bit-exact 0.0 invariance under hostile corruption of all date >= test_ts rows across all 11 timestamped rel-trial tables and rel-f1. Clean official evaluate_submission results (0.0 ZIP replay drift): Classification 12/12 valid = 80.60% mean AUROC (study-outcome 76.62%), Regression 9/9 valid = 25.98% mean nMAE (site-success 77.42%, study-adverse 8.68%, driver-position 33.96%, user-attendance 30.50%).",
+ "date": "2026-12-25T17:11:08Z",
+ "author": "c1theo",
+ "issue": 456,
+ "boards": {
+  "binary_classification": {
+   "results": {
+    "rel-amazon/user-churn": 0.7134288175168028,
+    "rel-amazon/item-churn": 0.827263974883013,
+    "rel-avito/user-visits": 0.6785343312222161,
+    "rel-avito/user-clicks": 0.6747866565778577,
+    "rel-event/user-repeat": 0.807754010695187,
+    "rel-event/user-ignore": 0.8983132419144993,
+    "rel-f1/driver-dnf": 0.8420094666471478,
+    "rel-f1/driver-top3": 0.936428720735786,
+    "rel-hm/user-churn": 0.7167205476115568,
+    "rel-stack/user-engagement": 0.9137566455714484,
+    "rel-stack/user-badge": 0.896721037420736,
+    "rel-trial/study-outcome": 0.7662029469809791
+   },
+   "mean": 0.8059933664814358,
+   "cov": 1.0
+  },
+  "regression": {
+   "results": {
+    "rel-amazon/user-ltv": 0.2426653996030345,
+    "rel-amazon/item-ltv": 0.07343343245415711,
+    "rel-avito/ad-ctr": 0.33401906298612266,
+    "rel-event/user-attendance": 0.3050387430715559,
+    "rel-f1/driver-position": 0.3395864288798761,
+    "rel-hm/item-sales": 0.06119706514980198,
+    "rel-stack/post-votes": 0.12130777825472236,
+    "rel-trial/study-adverse": 0.08678037039177434,
+    "rel-trial/site-success": 0.7742309800285047
+   },
+   "mean": 0.25980658453550554,
+   "cov": 1.0
+  }
+ }
+}
