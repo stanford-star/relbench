@@ -1,0 +1,28 @@
+{
+ "name": "CubeFE R5.3",
+ "in_context": false,
+ "url": "https://huggingface.co/datasets/yesirsong/cubefe-r53-relbench-33f4fb8cac/blob/17e7d6fd7dc987fe2a7569fdda1ce68cafb55c79/README.md",
+ "repro_link": null,
+ "note": "Supervised. Extends CubeFE R3 (#462) with a conditional AP gain model for rank promotions trained on time-filtered history. Eight task pipelines changed after validation-only comparison. F1 and Stack user comments are unchanged. Prior evaluations were known. No test-based selection, external pretrained weights or outside retrieval. See project page for provenance and method details.",
+ "date": "2027-01-01T09:31:55Z",
+ "author": "AlanSong2077",
+ "issue": 464,
+ "boards": {
+  "recommendation": {
+   "results": {
+    "rel-amazon/user-item-purchase": 0.02880680839335605,
+    "rel-amazon/user-item-rate": 0.031482347770197934,
+    "rel-amazon/user-item-review": 0.024993195176595442,
+    "rel-avito/user-ad-visit": 0.04074578653227212,
+    "rel-f1/driver-circuit-compete": 0.877663139329806,
+    "rel-hm/user-item-purchase": 0.03412210366011745,
+    "rel-stack/user-post-comment": 0.12792487280084108,
+    "rel-stack/post-post-related": 0.22485705786826188,
+    "rel-trial/condition-sponsor-run": 0.12456899365194501,
+    "rel-trial/site-sponsor-run": 0.35986544958470806
+   },
+   "mean": 0.1875029754768101,
+   "cov": 1.0
+  }
+ }
+}
