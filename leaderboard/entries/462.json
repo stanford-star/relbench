@@ -1,0 +1,28 @@
+{
+ "name": "CubeFE R3",
+ "in_context": false,
+ "url": "https://github.com/AlanSong2077/AutoKaggle/blob/3d3c628bc429add20d9e47841f5f688e69565308/README.md",
+ "repro_link": null,
+ "note": "Supervised task-specific models. No external pretrained weights or retrieval. Earlier versions were evaluated locally. An independent corpus-overlap audit led us to discard the original Stack related-post pipeline. We trained the replacement encoder from scratch on rel-stack records before 2017-10-05, selected on development data and kept nine other predictions frozen. See project page for provenance.",
+ "date": "2027-01-01T07:52:19Z",
+ "author": "AlanSong2077",
+ "issue": 462,
+ "boards": {
+  "recommendation": {
+   "results": {
+    "rel-amazon/user-item-purchase": 0.028746551332588712,
+    "rel-amazon/user-item-rate": 0.03144092588303243,
+    "rel-amazon/user-item-review": 0.024992165765689203,
+    "rel-avito/user-ad-visit": 0.040652924243545475,
+    "rel-f1/driver-circuit-compete": 0.877663139329806,
+    "rel-hm/user-item-purchase": 0.03404450053497315,
+    "rel-stack/user-post-comment": 0.12792487280084108,
+    "rel-stack/post-post-related": 0.22587838670994678,
+    "rel-trial/condition-sponsor-run": 0.12390021427916131,
+    "rel-trial/site-sponsor-run": 0.3597215748643426
+   },
+   "mean": 0.18749652557439267,
+   "cov": 1.0
+  }
+ }
+}
